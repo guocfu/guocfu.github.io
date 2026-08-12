@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:openai.com)",
+      "Bash(oh-my-posh get *)",
+      "Read(//c/Users/Shinelon/.config/**)",
+      "Read(//c/Users/Shinelon/Documents/PowerShell/**)",
+      "Read(//c/Users/Shinelon/Documents/WindowsPowerShell/**)",
+      "Bash(oh-my-posh init *)",
+      "Bash(powershell.exe -Command '$env:POSH_THEME; oh-my-posh config export 2>$null | ConvertFrom-Json | Select-Object -ExpandProperty blocks | ConvertTo-Json -Depth 10')",
+      "Bash(powershell.exe *)",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); segs=[s for b in d['blocks'] for s in b['segments']]; print\\([s['type'] for s in segs]\\)\")",
+      "Bash(python *)"
+    ]
+  }
+}
