@@ -1,5 +1,8 @@
 ---
 hiddenCover: false
+tag:
+  - Java
+  - Scanner
 ---
 
 # Java Scanner类中.next()和.nextLine()方法的区别

@@ -15,6 +15,9 @@ import { getThemeConfig } from '@sugarat/theme/node'
 //   favicon: 'https://sugarat.top/favicon.ico',
 // }
 
+// 主页公告总开关：false 时不加载公告和铃铛按钮
+const enableHomeAnnouncement = true
+
 // 所有配置项，详见文档: https://theme.sugarat.top/
 const blogTheme = getThemeConfig({
   // 开启RSS支持
@@ -48,6 +51,14 @@ const blogTheme = getThemeConfig({
   // 文章默认作者
   author: 'Lancelot',
 
+  // Windows 环境下自动提取的文章封面可能包含反斜杠，统一转换为 URL 路径
+  imageStyle: {
+    coverPreview: {
+      rule: '\\',
+      replace: url => url.replaceAll('\\', '/').replace(/^\/+/, '/')
+    }
+  },
+
   // 友链
   friend: [
     {
@@ -66,8 +77,8 @@ const blogTheme = getThemeConfig({
     },
   ],
 
-  // 公告
-  popover: {
+  // 公告：默认收进右上角按钮，点击后展开
+  popover: enableHomeAnnouncement ? {
     title: '公告',
     body: [
       { type: 'text', content: '👇 我的微信 👇---👇 我的QQ 👇' },
@@ -87,8 +98,19 @@ const blogTheme = getThemeConfig({
       },
       { type: 'text', content: '欢迎大家私信交流' }
     ],
-    duration: 0
-  },
+    // 负值使服务端首屏保持折叠，同时保留重新打开按钮
+    duration: -1,
+    reopen: true,
+    mobileMinify: true,
+    // 仅主页启用，首次进入或切换页面时都恢复为折叠状态
+    onRouteChanged: (to, show) => {
+      const isHome = to.path === '/'
+      if (typeof document !== 'undefined') {
+        document.documentElement.classList.toggle('blog-home-route', isHome)
+      }
+      show.value = false
+    }
+  } : undefined,
 })
 
 export { blogTheme }

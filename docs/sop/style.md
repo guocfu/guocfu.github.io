@@ -3,8 +3,9 @@ description: 介绍一下自定义主题的部分样式
 title: 🔧 主题样式定制
 readingTime: false
 tag:
- - 配置
-recommend: 3
+  - VitePress
+  - 主题定制
+recommend: false
 ---
 
 # 样式配置

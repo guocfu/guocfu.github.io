@@ -1,5 +1,6 @@
 ---
-top: 3
+tag:
+  - VitePress
 ---
 # 更多能力
 

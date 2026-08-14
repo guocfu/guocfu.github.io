@@ -1,3 +1,9 @@
+---
+tag:
+  - Git
+  - 入门
+---
+
 # Git入门
 
 [【2021年Git全集教程】大牛4小时带你精通Git玩转GitHub（最新版）_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV1Zz4y1C7vg?vd_source=34f258c10dffd1ad2b0976714550c032)

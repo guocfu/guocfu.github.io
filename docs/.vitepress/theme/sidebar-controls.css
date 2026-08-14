@@ -1,0 +1,207 @@
+/* 文章沉浸模式：一个低干扰入口同时控制两侧栏。 */
+/* 主题默认主滚动条为 4px，稍微加宽以提升可见性和拖动手感。 */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 7px;
+}
+
+html::-webkit-scrollbar-thumb:vertical,
+body::-webkit-scrollbar-thumb:vertical {
+  min-height: 48px;
+}
+
+/* 专注阅读时降低滚动条存在感，退出后自动恢复主题色。 */
+html.blog-immersive-mode {
+  --immersive-scrollbar-color: color-mix(
+    in srgb,
+    var(--vp-c-text-3) 52%,
+    var(--vp-c-bg)
+  );
+  scrollbar-color: var(--immersive-scrollbar-color) transparent;
+}
+
+html.blog-immersive-mode::-webkit-scrollbar-thumb:vertical,
+html.blog-immersive-mode body::-webkit-scrollbar-thumb:vertical {
+  background-color: var(--immersive-scrollbar-color);
+}
+
+html.blog-immersive-mode::-webkit-scrollbar-thumb:vertical:hover,
+html.blog-immersive-mode body::-webkit-scrollbar-thumb:vertical:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--vp-c-text-3) 72%,
+    var(--vp-c-bg)
+  );
+}
+
+/* 公告及其铃铛入口只允许出现在主页。 */
+html:not(.blog-home-route) .theme-blog-popover,
+html:not(.blog-home-route) .theme-blog-popover-close {
+  display: none !important;
+}
+
+/* 隐藏两侧栏的蓝色当前位置指示条，文字高亮仍然保留。 */
+.VPSidebar .indicator,
+.VPDocAsideOutline .outline-marker {
+  display: none !important;
+}
+
+/* 左侧栏需要滚动时使用中性色，不再显示品牌蓝色滚动条。 */
+.VPSidebar {
+  scrollbar-color: var(--vp-c-divider) transparent;
+}
+
+.VPSidebar::-webkit-scrollbar-thumb:vertical {
+  background-color: var(--vp-c-divider);
+}
+
+.focus-mode-control {
+  position: fixed;
+  right: 24px;
+  bottom: 124px;
+  z-index: 70;
+  display: none;
+}
+
+.focus-mode-button {
+  position: relative;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 50%;
+  color: var(--vp-c-text-2);
+  background: color-mix(in srgb, var(--vp-c-bg) 88%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--vp-c-black) 12%, transparent);
+  cursor: pointer;
+  opacity: .78;
+  backdrop-filter: blur(12px);
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease,
+    box-shadow .2s ease, opacity .25s ease, transform .2s ease;
+}
+
+.focus-mode-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.focus-mode-button::after {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  padding: 7px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 7px;
+  color: var(--vp-c-text-1);
+  background: color-mix(in srgb, var(--vp-c-bg) 94%, transparent);
+  box-shadow: var(--vp-shadow-2);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  content: attr(data-tooltip);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(5px, -50%);
+  transition: opacity .16s ease, transform .16s ease;
+}
+
+.focus-mode-button:hover,
+.focus-mode-button:focus-visible {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--vp-c-brand-1) 18%, transparent);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.focus-mode-button:hover::after,
+.focus-mode-button:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.focus-mode-button:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}
+
+.focus-mode-button.is-immersive {
+  opacity: .3;
+}
+
+.focus-mode-button.is-immersive:hover,
+.focus-mode-button.is-immersive:focus-visible {
+  opacity: 1;
+}
+
+@media (min-width: 960px) {
+  .focus-mode-control {
+    display: block;
+  }
+
+  html.blog-immersive-mode .VPSidebar {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-100%);
+  }
+
+  html.blog-immersive-mode .VPContent.has-sidebar {
+    padding-left: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .VPDoc .aside {
+    transition: width .25s ease, max-width .25s ease, padding .25s ease,
+      opacity .18s ease;
+  }
+
+  html.blog-immersive-mode .VPDoc .aside {
+    flex-grow: 0;
+    width: 0;
+    max-width: 0;
+    padding-right: 0;
+    padding-left: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  html.blog-immersive-mode .VPDoc.has-aside .content {
+    max-width: 816px;
+  }
+
+html.blog-immersive-mode .VPDoc.has-aside .content-container {
+    max-width: 784px;
+  }
+}
+
+/* 沉浸阅读时隐藏主题自带的返回顶部火箭。 */
+html.blog-immersive-mode .back-to-top {
+  visibility: hidden;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+@media (max-width: 1279px) {
+  .focus-mode-control {
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-mode-button,
+  .focus-mode-button::after,
+  .VPDoc .aside {
+    transition: none;
+  }
+}

@@ -1,3 +1,10 @@
+---
+tag:
+  - LeetCode
+  - 算法
+  - Java
+---
+
 # LeetCode热题100
 
 ## 哈希
