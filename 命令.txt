@@ -1,0 +1,16 @@
+# 1. 安装依赖
+pnpm install
+
+# 2. 日常开发
+pnpm dev
+
+# 3. 构建网站
+pnpm build
+
+# 4. 预览构建结果
+pnpm serve
+
+# 5. 上传 GitHub
+git add .
+git commit -m "update blog"
+git push
